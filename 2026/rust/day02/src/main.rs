@@ -34,7 +34,7 @@ fn part2() {
         colors[pos(c) as usize] += 1;
     }
 
-    for i in (0..1 as i32).chain((1..6).rev()) {
+    for i in [0 as i32, 5, 4, 3, 2, 1] {
         if colors[i as usize] > 0 {
             let cur = i - current;
             traveled += cur;
