@@ -43,7 +43,6 @@ fn part2() {
             }
             colors[i as usize] -= 1;
             traveled += colors[i as usize] * 6;
-            colors[i as usize] = 0;
             current = i;
         }
     }
