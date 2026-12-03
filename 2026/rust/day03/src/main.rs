@@ -1,4 +1,4 @@
-use std::{collections::HashSet, fs::read_to_string};
+use std::fs::read_to_string;
 
 fn part1() {
     let map: Vec<Vec<bool>> = read_to_string("input.txt")
@@ -36,7 +36,6 @@ fn part2() {
 
     let mut many = 0;
     let map_len = map.len();
-    let mut visited = HashSet::new();
     for y in 0..map_len - 1 {
         for x in 0..map_len - 1 {
             if !map[y][x] {
@@ -45,11 +44,11 @@ fn part2() {
 
             for y2 in y..map_len {
                 for x2 in x..map_len {
-                    if x == x2 && y == y2 {
+                    if x == x2 {
                         continue;
                     }
 
-                    if visited.contains(&((x, y), (x2, y2))) {
+                    if x == x2 && y == y2 {
                         continue;
                     }
 
@@ -63,10 +62,6 @@ fn part2() {
                         && map[y + x2 - x][x - (y2 - y)]
                     {
                         many += 1;
-                        visited.insert(((x, y), (x2, y2)));
-                        visited.insert(((x2, y2), (x2 - (y2 - y), y2 + x2 - x)));
-                        visited.insert(((x2 - (y2 - y), y2 + x2 - x), (x - (y2 - y), y + x2 - x)));
-                        visited.insert(((x - (y2 - y), y + x2 - x), (x, y)));
                     }
                 }
             }
